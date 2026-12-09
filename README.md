@@ -13,9 +13,9 @@ jobs:
 
       - name: Setting up dependencies
         id: setup-dependencies
-        uses: ./.github/actions/setup-dependencies
+        uses: uses: ChernPlayz/setup-dependencies-action@v1
         with:
-          caching: false
+          caching: 'false' # default is 'true'
         
       - name: Output cache info
         run: |
