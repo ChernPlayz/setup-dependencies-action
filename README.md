@@ -24,7 +24,6 @@ jobs:
 ```
 
 ## Caching Behavior (`caching` input)
-
 The `caching` input controls whether `node_modules` is saved and restored across workflow runs using `actions/cache`:
 
 * **`caching: 'true'` (Default):**

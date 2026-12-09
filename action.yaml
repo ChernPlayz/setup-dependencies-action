@@ -42,6 +42,7 @@ runs:
       if: steps.cache.outputs.cache-hit != 'true' || inputs.caching != 'true'
       id: install
       shell: bash
+      working-directory: ${{ inputs.working-dir }}
       run: |
         npm ci
         echo "cache='${{ inputs.caching }}'" >> $GITHUB_OUTPUT
