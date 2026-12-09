@@ -13,7 +13,7 @@ jobs:
 
       - name: Setting up dependencies
         id: setup-dependencies
-        uses: uses: ChernPlayz/setup-dependencies-action@v1
+        uses: ChernPlayz/setup-dependencies-action@v1
         with:
           caching: 'false' # default is 'true'
         
@@ -21,3 +21,15 @@ jobs:
         run: |
           echo "Cache used: ${{ steps.setup-dependencies.outputs.used-cache }}"
 ```
+
+## Caching Behavior (`caching` input)
+
+The `caching` input controls whether `node_modules` is saved and restored across workflow runs using `actions/cache`:
+
+* **`caching: 'true'` (Default):**
+  * Checks for an existing `node_modules` cache matching your OS and `package-lock.json` hash.
+  * **Cache Hit:** Restores `node_modules` directly from cache and skips `npm ci` for faster builds (`used-cache` outputs `'true'`).
+  * **Cache Miss:** Runs `npm ci` to install dependencies and saves `node_modules` to cache for future runs (`used-cache` outputs `'false'`).
+* **`caching: 'false'`:**
+  * Completely bypasses reading from or saving to the cache.
+  * Always runs a clean `npm ci` installation on every workflow run (`used-cache` outputs `'false'`). Useful when debugging dependency issues or testing fresh installs
