@@ -16,6 +16,7 @@ jobs:
         uses: ChernPlayz/setup-dependencies-action@v1
         with:
           caching: 'false' # default is 'true'
+          working-dir: './dir-name' # default is '.'
         
       - name: Output cache info
         run: |
