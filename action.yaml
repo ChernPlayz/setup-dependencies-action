@@ -1,0 +1,43 @@
+name: Setup dependencies
+description: Installing and caching dependencies
+author: Chern Playz
+branding:
+  icon: 'package'
+  color: 'blue'
+
+inputs:
+  caching:
+    description: 'Whether to cache dependencies or not'
+    required: false
+    default: 'true'
+
+outputs:
+  used-cache:
+    description: 'Whether cache was used or not'
+    value: ${{ steps.install.outputs.cache }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Installing node
+      uses: actions/setup-node@v7
+      with:
+        node-version: '26'
+
+    - name: Caching dependencies
+      if: inputs.caching == 'true'
+      id: cache
+      uses: actions/cache@v6
+      with:
+        path: node_modules
+        key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
+        restore-keys: |
+          ${{ runner.os }}-node-modules-
+
+    - name: Installing dependencies
+      if: steps.cache.outputs.cache-hit != 'true' || inputs.caching != 'true'
+      id: install
+      shell: bash
+      run: |
+        npm ci
+        echo "cache='${{ inputs.caching }}'" >> $GITHUB_OUTPUT
