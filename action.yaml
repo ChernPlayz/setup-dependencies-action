@@ -11,7 +11,7 @@ inputs:
     required: false
     default: 'true'
   working-dir:
-    description: 'The directory containing node_modules'
+    description: 'The directory containing package.json'
     required: false
     default: '.'
 
@@ -23,26 +23,19 @@ outputs:
 runs:
   using: 'composite'
   steps:
-    - name: Installing node
-      uses: actions/setup-node@v7
+    - name: Setup pnpm and node
+      uses: pnpm/setup@v3.2.0
       with:
-        node-version: '26'
-
-    - name: Caching dependencies
-      if: inputs.caching == 'true'
-      id: cache
-      uses: actions/cache@v6
-      with:
-        path: ${{ inputs.working-dir }}/node_modules
-        key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
-        restore-keys: |
-          ${{ runner.os }}-node-modules-
+        version: 11
+        runtime: node@26
+        cache: ${{ inputs.caching == 'true' }}
+        cache-dependency-path: ${{ inputs.working-dir }}/pnpm-lock.yaml
+        working-directory: ${{ inputs.working-dir }}/package.json
+        install: false
 
     - name: Installing dependencies
-      if: steps.cache.outputs.cache-hit != 'true' || inputs.caching != 'true'
-      id: install
       shell: bash
       working-directory: ${{ inputs.working-dir }}
       run: |
-        npm ci
+        pn i --frozen-lockfile
         echo "cache='${{ inputs.caching }}'" >> $GITHUB_OUTPUT
