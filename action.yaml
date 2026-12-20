@@ -30,7 +30,7 @@ runs:
         runtime: node@26
         cache: ${{ inputs.caching == 'true' }}
         cache-dependency-path: ${{ inputs.working-dir }}/pnpm-lock.yaml
-        working-directory: ${{ inputs.working-dir }}/package.json
+        working-directory: ${{ inputs.working-dir }}
         install: false
 
     - name: Installing dependencies
